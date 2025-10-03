@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simple Weather</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://api.open-meteo.com">
+  <link rel="preconnect" href="https://geocoding-api.open-meteo.com">
+</head>
+<body>
+  <header class="site-header">
+    <h1 aria-live="polite">Simple Weather</h1>
+
+    <form id="search-form" class="search" autocomplete="off">
+      <label class="visually-hidden" for="q">Search city</label>
+      <input id="q" name="q" type="text" placeholder="Search city (e.g., London)" required />
+      <button type="submit" class="btn">Search</button>
+      <button type="button" id="use-location" class="btn btn-ghost" title="Use my location">📍</button>
+    </form>
+  </header>
+
+  <main class="container" id="app">
+    <section id="status" class="status" role="status" aria-live="polite"></section>
+
+    <section id="current" class="card current" hidden>
+      <div class="card-head">
+        <h2 id="place-name">—</h2>
+        <div class="unit-toggle" role="group" aria-label="Units">
+          <button type="button" class="chip" data-unit="c" aria-pressed="true">°C</button>
+          <button type="button" class="chip" data-unit="f" aria-pressed="false">°F</button>
+        </div>
+      </div>
+
+      <div class="current-grid">
+        <div class="temp">
+          <span id="temp-now" class="big-temp">—</span>
+          <span id="desc" class="muted">—</span>
+        </div>
+        <ul class="meta">
+          <li><span>Feels like:</span> <strong id="feels-like">—</strong></li>
+          <li><span>Wind:</span> <strong id="wind">—</strong></li>
+          <li><span>Humidity:</span> <strong id="humidity">—</strong></li>
+          <li><span>Pressure:</span> <strong id="pressure">—</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="forecast" class="card forecast" hidden>
+      <h3>5-Day Forecast</h3>
+      <div id="forecast-list" class="forecast-grid" role="list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Data by <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>.
+      Built with HTML, CSS & JS.
+    </p>
+  </footer>
+
+  <template id="day-card">
+    <article class="day" role="listitem" aria-label="Forecast day">
+      <div class="date">—</div>
+      <div class="icon" aria-hidden="true">⛅</div>
+      <div class="range"><strong class="hi">—</strong> / <span class="lo">—</span></div>
+      <div class="meta-small">
+        <span class="wind">—</span> • <span class="rain">—</span>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
